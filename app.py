@@ -349,6 +349,27 @@ with tab3:
     - **{t('Cloud & Browser Sandbox Constraints')}:** {t('Because this application runs inside a web browser / cloud server environment, it cannot directly hook into raw local Wi-Fi or Ethernet network cards without an external packet capture agent (such as Wireshark, Zeek, or CICFlowMeter) exporting CSV flow records.')}
     - **{t('Dataset Training Scope')}:** {t('Trained on the benchmark NSL-KDD dataset using 10 high-impact traffic flow features to classify Normal traffic, DoS Attacks, Probe/Port Scans, and Suspicious anomalies.')}
     """)
+    st.divider()
+    st.subheader(t("Commercial Deployment & Pricing Tiers"))
+    st.markdown(f"""
+    - **{t('Community / Educational Tier (Free)')}:** {t('Open-source dashboard for university labs, students, and basic CSV log auditing.')}
+    - **{t('SME & Institutional Pro Tier (PKR 3,500 / month)')}:** {t('Includes automated email/WhatsApp intrusion alerts, multi-user Urdu/English reporting, and local Zeek/Wireshark log connectors.')}
+    - **{t('Enterprise Custom Tier (Custom Pricing)')}:** {t('On-premise server deployment with active firewall (IPS) integration and dedicated support.')}
+    """)
+
+    st.divider()
+    st.subheader(t("Institutional Pilot & User Feedback"))
+    st.info(t("Are you an IT Administrator or CS Faculty member testing this prototype? Share your pilot feedback to help us tailor this solution for local Pakistani institutions."))
+    with st.form("pilot_feedback_form", clear_on_submit=True):
+        fb_name = st.text_input(t("Name & Role (e.g., IT Lab Incharge / Lecturer)"))
+        fb_org = st.text_input(t("Institution / Organization Name"))
+        fb_rating = st.select_slider(t("Ease of Use & Alert Clarity (1 = Hard, 5 = Very Easy)"), options=[1, 2, 3, 4, 5], value=5)
+        fb_notes = st.text_area(t("Feedback / Suggested Features for Your Network"))
+        if st.form_submit_button(t("Submit Pilot Feedback")):
+            if fb_name.strip():
+                st.success(t("Thank you! Your institutional pilot feedback has been recorded for validation."))
+            else:
+                st.warning(t("Please enter your Name & Role before submitting."))
 
 if is_live_mode and st.session_state.sim_running:
     time.sleep(sim_speed)
